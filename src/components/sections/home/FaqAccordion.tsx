@@ -1,10 +1,36 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { FAQ_ITEMS } from "@/data/home";
 import { gsap, useGSAP } from "@/lib/gsap";
+import type { FaqItem } from "@/types";
 
-export function FaqAccordion() {
+const EMAIL_SPLIT_REGEX =
+  /([A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
+
+function renderAnswerWithMailto(answer: string) {
+  const parts = answer.split(EMAIL_SPLIT_REGEX);
+
+  return parts.map((part, index) =>
+    index % 2 === 1 ? (
+      <a
+        key={`${part}-${index}`}
+        href={`mailto:${part}`}
+        className="break-words font-semibold text-black underline transition-opacity hover:opacity-75"
+      >
+        {part}
+      </a>
+    ) : (
+      <Fragment key={index}>{part}</Fragment>
+    ),
+  );
+}
+
+interface FaqAccordionProps {
+  items?: FaqItem[];
+}
+
+export function FaqAccordion({ items = FAQ_ITEMS }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -83,7 +109,7 @@ export function FaqAccordion() {
       id="acc"
       className="flex w-full flex-1 flex-col gap-2.5 sm:gap-[12px]"
     >
-      {FAQ_ITEMS.map((item, index) => {
+      {items.map((item, index) => {
         const isOpen = openIndex === index;
 
         return (
@@ -117,7 +143,7 @@ export function FaqAccordion() {
               }
             >
               <p className="mt-2.5 text-[15px] leading-[22px] text-brand-grey sm:mt-[12px] sm:text-[16px] sm:leading-[24px]">
-                {item.answer}
+                {renderAnswerWithMailto(item.answer)}
               </p>
             </div>
           </div>

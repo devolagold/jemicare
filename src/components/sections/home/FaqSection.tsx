@@ -2,9 +2,14 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import type { FaqItem } from "@/types";
 import { FaqAccordion } from "./FaqAccordion";
 
-export function FaqSection() {
+interface FaqSectionProps {
+  items?: FaqItem[];
+}
+
+export function FaqSection({ items }: FaqSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -44,7 +49,7 @@ export function FaqSection() {
             If you need anything else, reach out at{" "}
             <a
               className="break-words font-semibold text-black underline"
-              href="mailto:help@jemicarefhd.com"
+              href="mailto:help@jemicarefoundation.org"
             >
               help@jemicarefoundation.org
             </a>{" "}
@@ -52,7 +57,7 @@ export function FaqSection() {
           </p>
         </div>
 
-        <FaqAccordion />
+        <FaqAccordion items={items} />
       </div>
     </section>
   );

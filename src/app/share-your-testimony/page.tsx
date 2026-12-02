@@ -7,6 +7,7 @@ import {
   WhyYourStoryMatters,
 } from "@/components/sections/testimony";
 import { SITE_CONFIG } from "@/config/site";
+import { TESTIMONY_FAQ_ITEMS } from "@/data/testimony";
 
 export const metadata: Metadata = {
   title: "Share Your Testimony",
@@ -27,7 +28,7 @@ export default function ShareTestimonyPage() {
       <main>
         <WhyYourStoryMatters />
         <TestimonyFormSection />
-        <FaqSection />
+        <FaqSection items={TESTIMONY_FAQ_ITEMS} />
         <DonateCta />
       </main>
       <Footer />

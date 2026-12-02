@@ -7,6 +7,7 @@ import {
   NominationHowItWorks,
 } from "@/components/sections/nominate";
 import { SITE_CONFIG } from "@/config/site";
+import { NOMINATE_FAQ_ITEMS } from "@/data/nominate";
 
 export const metadata: Metadata = {
   title: "Nominate a Widow",
@@ -27,7 +28,7 @@ export default function NominateWidowPage() {
       <main>
         <NominationHowItWorks />
         <NominationFormSection />
-        <FaqSection />
+        <FaqSection items={NOMINATE_FAQ_ITEMS} />
         <DonateCta />
       </main>
       <Footer />

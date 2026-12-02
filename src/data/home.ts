@@ -177,7 +177,7 @@ export const STORY_VIDEOS: StoryVideo[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What is JemiCare Foundation?",
-    answer: "Placeholder answer — not provided in the design.",
+    answer: "A Nigerian NGO dedicated to alleviating poverty through education, technology, and sustainable livelihood initiatives. We provide financial assistance, skills training, business mentorship, and community health outreach to help vulnerable individuals build resilient futures.",
   },
   {
     question: "Who can benefit from your programmes?",
@@ -186,22 +186,22 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "How can I request help or support?",
-    answer: "Placeholder answer — not provided in the design.",
+    answer: "Email help@jemicarefoundation.com with your name, location, and a brief description of your situation. Our team will respond, walk you through the next steps, and connect you with the right programme.",
   },
   {
     question: "How can I support JemiCare Foundation?",
-    answer: "Placeholder answer — not provided in the design.",
+    answer: "Donate (one-time or recurring). Volunteer your time or skills. Partner with us as an organisation. Or simply share our story. Every form of generosity matters.",
   },
   {
     question: "How are donations used?",
-    answer: "Placeholder answer — not provided in the design.",
+    answer: "All funds go toward our core programmes: financial aid, business grants, skills training, health awareness, educational support, and operations. We treat every contribution with full accountability.",
   },
   {
     question: "Can I volunteer?",
-    answer: "Placeholder answer — not provided in the design.",
+    answer: "Yes. Whether you have professional expertise, event support availability, or simply a willingness to serve, there is a place for you. Email help@jemicarefhd.com to get started.",
   },
   {
     question: "Do you accept corporate partnerships?",
-    answer: "Placeholder answer — not provided in the design.",
+    answer: "Absolutely. We partner with businesses, institutions, and nonprofits to scale our impact and build sustainable programmes. If your organisation believes in expanding opportunity, let us talk.",
   },
 ];

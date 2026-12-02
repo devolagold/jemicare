@@ -1,4 +1,4 @@
-import type { NominationStep } from "@/types";
+import type { FaqItem, NominationStep } from "@/types";
 
 export const NOMINATION_STEPS: NominationStep[] = [
   {
@@ -471,3 +471,36 @@ export const NIGERIAN_STATE_LGAS: Record<string, string[]> = {
 export const MAX_UPLOAD_SIZE_MB = 30;
 export const MAX_UPLOAD_SIZE_BYTES = MAX_UPLOAD_SIZE_MB * 1024 * 1024;
 export const ACCEPTED_UPLOAD_TYPES = ".pdf,.mp4,.jpg,.jpeg,.png";
+
+export const NOMINATE_FAQ_ITEMS: FaqItem[] = [
+  {
+    question: "Who is eligible to be nominated for assistance?",
+    answer:
+      "Any verified widow residing anywhere in Nigeria is eligible for consideration. There is no age limit—support is open to young and elderly widows alike, provided their circumstances and widowhood status can be verified.",
+  },
+  {
+    question: "When can I submit a nomination?",
+    answer:
+      "Nominations are open year-round. There is no closing deadline; you can submit a nomination whenever you encounter a widow who requires assistance.",
+  },
+  {
+    question: "How long does the review process take?",
+    answer:
+      "Every nomination is reviewed carefully by our team as programme cycles and resources become available. Because we receive applications nationwide, review timeframes vary. If a nominee is shortlisted or if additional information is required, our team will contact the nominator or nominee directly.",
+  },
+  {
+    question: "What documents are needed to verify the nomination?",
+    answer:
+      "We accept documents confirming the spouse's passing (such as a death certificate, burial programme, legal affidavit, or a signed letter from a community or religious leader) and any documentation that helps us understand her financial circumstances. Files may be submitted in PDF, MP4, JPG, or PNG format up to 30MB.",
+  },
+  {
+    question: "Is there any fee to submit or process a nomination?",
+    answer:
+      "No. Nominating a widow is 100% free. JemiCare Foundation never charges any application, processing, or verification fee at any stage. Beware of fraudulent requests—we will never ask you for money.",
+  },
+  {
+    question: "Can I nominate more than one widow?",
+    answer:
+      "Yes. If you know multiple women in need, please submit a separate form for each nominee so that each case is evaluated individually on its own merits.",
+  },
+];
