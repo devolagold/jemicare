@@ -1,4 +1,4 @@
-import type { FaqItem, NominationStep } from "@/types";
+import type { FaqItem, NominationGuideline, NominationStep } from "@/types";
 
 export const NOMINATION_STEPS: NominationStep[] = [
   {
@@ -471,6 +471,29 @@ export const NIGERIAN_STATE_LGAS: Record<string, string[]> = {
 export const MAX_UPLOAD_SIZE_MB = 30;
 export const MAX_UPLOAD_SIZE_BYTES = MAX_UPLOAD_SIZE_MB * 1024 * 1024;
 export const ACCEPTED_UPLOAD_TYPES = ".pdf,.mp4,.jpg,.jpeg,.png";
+
+export const NOMINATION_GUIDELINES: NominationGuideline[] = [
+  {
+    id: "fill-form",
+    text: "Fill out the form correctly.",
+  },
+  {
+    id: "follow-x",
+    text: "Follow, like, and repost the pinned post on X (Twitter):",
+    handle: {
+      label: "@JemicareFdn",
+      href: "https://x.com/JemicareFdn",
+    },
+  },
+  {
+    id: "one-per-person",
+    text: "One nomination per person (Widows only).",
+  },
+  {
+    id: "verify-all",
+    text: "We'll verify all nominees to ensure fairness.",
+  },
+];
 
 export const NOMINATE_FAQ_ITEMS: FaqItem[] = [
   {

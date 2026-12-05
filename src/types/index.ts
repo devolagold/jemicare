@@ -9,6 +9,7 @@ export type {
   NavDropdownItem,
   NavLink,
   NewsArticle,
+  NominationGuideline,
   NominationStep,
   PartnerLogo,
   ProjectItem,

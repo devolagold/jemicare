@@ -4,11 +4,30 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui";
-import { GET_INVOLVED_LINKS, NAV_LINKS } from "@/data/navigation";
+import { NAV_LINKS, PROGRAMMES_LINKS } from "@/data/navigation";
 import type { NavDropdownItem } from "@/types";
 
 function DropdownIcon({ icon }: { icon: NavDropdownItem["icon"] }) {
   switch (icon) {
+    case "programmes":
+      return (
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="7" height="7" x="3" y="3" rx="1" />
+          <rect width="7" height="7" x="14" y="3" rx="1" />
+          <rect width="7" height="7" x="14" y="14" rx="1" />
+          <rect width="7" height="7" x="3" y="14" rx="1" />
+        </svg>
+      );
     case "partnerships":
       return (
         <svg
@@ -67,30 +86,30 @@ function DropdownIcon({ icon }: { icon: NavDropdownItem["icon"] }) {
 export function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [involvedOpen, setInvolvedOpen] = useState(false);
-  const involvedRef = useRef<HTMLDivElement>(null);
+  const [programmesOpen, setProgrammesOpen] = useState(false);
+  const programmesRef = useRef<HTMLDivElement>(null);
 
-  const isInvolvedActive = GET_INVOLVED_LINKS.some(
+  const isProgrammesActive = PROGRAMMES_LINKS.some(
     (item) => pathname === item.href,
   );
 
   useEffect(() => {
-    if (!menuOpen && !involvedOpen) return;
+    if (!menuOpen && !programmesOpen) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMenuOpen(false);
-        setInvolvedOpen(false);
+        setProgrammesOpen(false);
       }
     };
 
     const onMouseDown = (e: MouseEvent) => {
       if (
-        involvedOpen &&
-        involvedRef.current &&
-        !involvedRef.current.contains(e.target as Node)
+        programmesOpen &&
+        programmesRef.current &&
+        !programmesRef.current.contains(e.target as Node)
       ) {
-        setInvolvedOpen(false);
+        setProgrammesOpen(false);
       }
     };
 
@@ -100,7 +119,7 @@ export function Navbar() {
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onMouseDown);
     };
-  }, [menuOpen, involvedOpen]);
+  }, [menuOpen, programmesOpen]);
 
   return (
     <div className="relative z-30 w-full">
@@ -122,11 +141,10 @@ export function Navbar() {
             return (
               <li key={link.label}>
                 <Link
-                  className={`block rounded-[6px] px-[14px] py-[6px] text-[14px] leading-[20px] tracking-[-0.02em] transition-colors duration-150 hover:bg-white/10 ${
-                    isActive
-                      ? "bg-white/10 font-medium text-white"
-                      : "text-[#f9f9f9]"
-                  }`}
+                  className={`block rounded-[6px] px-[14px] py-[6px] text-[14px] leading-[20px] tracking-[-0.02em] transition-colors duration-150 hover:bg-white/10 ${isActive
+                    ? "bg-white/10 font-medium text-white"
+                    : "text-[#f9f9f9]"
+                    }`}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
                 >
@@ -139,43 +157,43 @@ export function Navbar() {
 
         <div className="flex items-center justify-end gap-2 sm:gap-[10px] min-[1100px]:flex-1">
           <div className="hidden items-center gap-[10px] sm:flex">
-            {/* Get Involved Dropdown */}
-            <div ref={involvedRef} className="relative">
+            {/* Our Programmes Dropdown */}
+            {/* <div ref={programmesRef} className="relative">
               <button
                 type="button"
-                aria-expanded={involvedOpen}
+                aria-expanded={programmesOpen}
                 aria-haspopup="menu"
-                aria-controls="get-involved-menu"
-                onClick={() => setInvolvedOpen((prev) => !prev)}
+                aria-controls="our-programmes-menu"
+                onClick={() => setProgrammesOpen((prev) => !prev)}
                 className={`flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[14px] font-medium leading-[18px] tracking-[-0.02em] whitespace-nowrap text-white transition-[background-color,opacity] duration-150 hover:bg-white/10 ${
-                  involvedOpen || isInvolvedActive ? "bg-white/10" : ""
+                  programmesOpen || isProgrammesActive ? "bg-white/10" : ""
                 }`}
               >
-                Get Involved
+                Our Programmes
                 <img
                   src="/assets/arrow-badge.svg"
                   alt=""
                   className={`transition-transform duration-200 ${
-                    involvedOpen ? "rotate-90" : ""
+                    programmesOpen ? "rotate-90" : ""
                   }`}
                 />
               </button>
 
               <div
-                id="get-involved-menu"
+                id="our-programmes-menu"
                 role="menu"
-                aria-label="Get Involved pages"
+                aria-label="Our Programmes pages"
                 className={`absolute right-0 top-[calc(100%+10px)] z-40 w-[310px] origin-top-right rounded-[16px] border border-white/15 bg-[#0c0c0f]/95 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-xl transition-all duration-200 ${
-                  involvedOpen
+                  programmesOpen
                     ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
                     : "pointer-events-none -translate-y-1.5 scale-[0.97] opacity-0"
                 }`}
               >
                 <p className="px-3 pt-2 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-white/45">
-                  Get Involved
+                  Our Programmes
                 </p>
                 <ul className="flex flex-col gap-1">
-                  {GET_INVOLVED_LINKS.map((item) => {
+                  {PROGRAMMES_LINKS.map((item) => {
                     const isActive = pathname === item.href;
 
                     return (
@@ -183,7 +201,7 @@ export function Navbar() {
                         <Link
                           href={item.href}
                           role="menuitem"
-                          onClick={() => setInvolvedOpen(false)}
+                          onClick={() => setProgrammesOpen(false)}
                           aria-current={isActive ? "page" : undefined}
                           className={`group flex items-start gap-3 rounded-[11px] px-3 py-2.5 transition-colors ${
                             isActive
@@ -233,7 +251,7 @@ export function Navbar() {
                   })}
                 </ul>
               </div>
-            </div>
+            </div> */}
 
             <Button href="/donate" variant="yellow" size="sm">
               Make a donation
@@ -246,26 +264,23 @@ export function Navbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
             onClick={() => {
-              setInvolvedOpen(false);
+              setProgrammesOpen(false);
               setMenuOpen((prev) => !prev);
             }}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 min-[1100px]:hidden"
           >
             <span className="flex w-[18px] flex-col gap-[5px]">
               <span
-                className={`block h-[1.5px] w-full bg-current transition-transform duration-200 ${
-                  menuOpen ? "translate-y-[6.5px] rotate-45" : ""
-                }`}
+                className={`block h-[1.5px] w-full bg-current transition-transform duration-200 ${menuOpen ? "translate-y-[6.5px] rotate-45" : ""
+                  }`}
               />
               <span
-                className={`block h-[1.5px] w-full bg-current transition-opacity duration-200 ${
-                  menuOpen ? "opacity-0" : ""
-                }`}
+                className={`block h-[1.5px] w-full bg-current transition-opacity duration-200 ${menuOpen ? "opacity-0" : ""
+                  }`}
               />
               <span
-                className={`block h-[1.5px] w-full bg-current transition-transform duration-200 ${
-                  menuOpen ? "-translate-y-[6.5px] -rotate-45" : ""
-                }`}
+                className={`block h-[1.5px] w-full bg-current transition-transform duration-200 ${menuOpen ? "-translate-y-[6.5px] -rotate-45" : ""
+                  }`}
               />
             </span>
           </button>
@@ -282,11 +297,10 @@ export function Navbar() {
       )}
       <div
         id="mobile-nav-menu"
-        className={`fixed inset-x-0 top-[74px] z-50 transition-all duration-300 sm:top-[88px] min-[1100px]:hidden ${
-          menuOpen
-            ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none -translate-y-2 opacity-0"
-        }`}
+        className={`fixed inset-x-0 top-[74px] z-50 transition-all duration-300 sm:top-[88px] min-[1100px]:hidden ${menuOpen
+          ? "pointer-events-auto translate-y-0 opacity-100"
+          : "pointer-events-none -translate-y-2 opacity-0"
+          }`}
       >
         <div className="mx-4 max-h-[calc(100svh-100px)] overflow-y-auto rounded-2xl border border-white/15 bg-black/95 p-5 shadow-2xl backdrop-blur-md sm:mx-8">
           <ul className="flex flex-col gap-1">
@@ -301,9 +315,8 @@ export function Navbar() {
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`block rounded-lg px-3 py-2.5 text-[16px] font-medium transition-colors hover:bg-white/10 ${
-                      isActive ? "bg-white/10 text-white" : "text-[#f9f9f9]"
-                    }`}
+                    className={`block rounded-lg px-3 py-2.5 text-[16px] font-medium transition-colors hover:bg-white/10 ${isActive ? "bg-white/10 text-white" : "text-[#f9f9f9]"
+                      }`}
                   >
                     {link.label}
                   </Link>
@@ -312,13 +325,13 @@ export function Navbar() {
             })}
           </ul>
 
-          {/* Get Involved links for mobile & tablet */}
+          {/* Our Programmes links for mobile & tablet */}
           <div className="mt-4 border-t border-white/10 pt-4">
             <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-white/45">
-              Get Involved
+              Our Programmes
             </p>
             <ul className="flex flex-col gap-1">
-              {GET_INVOLVED_LINKS.map((item) => {
+              {PROGRAMMES_LINKS.map((item) => {
                 const isActive = pathname === item.href;
 
                 return (
@@ -327,16 +340,14 @@ export function Navbar() {
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
                       aria-current={isActive ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-white/10 ${
-                        isActive ? "bg-white/10 text-white" : "text-[#f9f9f9]"
-                      }`}
+                      className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-white/10 ${isActive ? "bg-white/10 text-white" : "text-[#f9f9f9]"
+                        }`}
                     >
                       <span
-                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border ${
-                          isActive
-                            ? "border-brand-yellow/40 bg-brand-yellow/15 text-brand-yellow"
-                            : "border-white/10 bg-white/[0.06] text-white/80"
-                        }`}
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] border ${isActive
+                          ? "border-brand-yellow/40 bg-brand-yellow/15 text-brand-yellow"
+                          : "border-white/10 bg-white/[0.06] text-white/80"
+                          }`}
                       >
                         <DropdownIcon icon={item.icon} />
                       </span>

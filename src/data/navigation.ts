@@ -9,12 +9,12 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Contact us", href: "/contact" },
 ];
 
-export const GET_INVOLVED_LINKS: NavDropdownItem[] = [
+export const PROGRAMMES_LINKS: NavDropdownItem[] = [
   {
-    label: "Partnerships",
-    description: "Collaborate with us to scale lasting impact",
-    href: "/partnerships",
-    icon: "partnerships",
+    label: "All Programmes",
+    description: "Education, technology, and livelihood initiatives",
+    href: "/projects",
+    icon: "programmes",
   },
   {
     label: "Nominate a Widow",
@@ -27,6 +27,12 @@ export const GET_INVOLVED_LINKS: NavDropdownItem[] = [
     description: "Tell your story and inspire others",
     href: "/share-your-testimony",
     icon: "testimony",
+  },
+  {
+    label: "Partnerships",
+    description: "Collaborate with us to scale lasting impact",
+    href: "/partnerships",
+    icon: "partnerships",
   },
 ];
 

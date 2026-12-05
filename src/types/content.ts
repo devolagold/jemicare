@@ -7,7 +7,7 @@ export interface NavDropdownItem {
   label: string;
   description: string;
   href: string;
-  icon: "partnerships" | "nominate" | "testimony";
+  icon: "programmes" | "partnerships" | "nominate" | "testimony";
 }
 
 export interface SocialLink {
@@ -123,6 +123,15 @@ export interface NominationStep {
   id: "submit" | "evidence" | "review" | "support";
   title: string;
   description: string;
+}
+
+export interface NominationGuideline {
+  id: string;
+  text: string;
+  handle?: {
+    label: string;
+    href: string;
+  };
 }
 
 export interface TestimonyPermissionOption {

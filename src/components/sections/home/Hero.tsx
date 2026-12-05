@@ -83,11 +83,11 @@ export function Hero() {
         </p>
         <div className="hero-stagger mt-1 flex flex-col gap-[10px] sm:flex-row sm:flex-wrap">
           <Button
-            href="/projects"
+            href="/nominate-a-widow"
             variant="yellow"
             className="w-full sm:w-auto"
           >
-            Our programmes{" "}
+            Nominate a Widow{" "}
             <img
               className="h-[12px] w-[14px]"
               src="/assets/arrow-dark.svg"
@@ -95,11 +95,11 @@ export function Hero() {
             />
           </Button>
           <Button
-            href="/donate"
+            href="/share-your-testimony"
             variant="white"
             className="w-full sm:w-auto"
           >
-            Support our work
+            Share your Testimony
           </Button>
         </div>
       </div>

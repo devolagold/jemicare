@@ -45,7 +45,7 @@ export function NominationFormSection() {
 
           <h2 className="nom-sticky-item text-grad font-display text-[32px] font-bold leading-[38px] tracking-[-0.02em] sm:text-[40px] sm:leading-[46px] min-[1100px]:text-[44px] min-[1100px]:leading-[50px]">
             Tell us about the woman
-            <br />
+            
             you want to nominate.
           </h2>
 

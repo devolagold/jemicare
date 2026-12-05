@@ -4,6 +4,7 @@ import { FaqSection } from "@/components/sections/home";
 import {
   NominateHero,
   NominationFormSection,
+  NominationGuidelines,
   NominationHowItWorks,
 } from "@/components/sections/nominate";
 import { SITE_CONFIG } from "@/config/site";
@@ -27,6 +28,7 @@ export default function NominateWidowPage() {
       <NominateHero />
       <main>
         <NominationHowItWorks />
+        <NominationGuidelines />
         <NominationFormSection />
         <FaqSection items={NOMINATE_FAQ_ITEMS} />
         <DonateCta />
