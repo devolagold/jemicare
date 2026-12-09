@@ -28,6 +28,12 @@ export const DONATION_CONFIG = {
   defaultAmount: 50_000,
 } as const;
 
+export const DONATION_BANK_DETAILS = {
+  bankName: "Zenith Bank",
+  accountNumber: "1229329725",
+  accountName: "JEMI CARE FOUNDATION",
+} as const;
+
 export const DONATION_IMPACT_TIERS: DonationImpactTier[] = [
   {
     minAmount: 1_000_000,

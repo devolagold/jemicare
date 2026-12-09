@@ -2,13 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { DONATION_CONFIG, getDonationImpactOutcome } from "@/data/donate";
+import {
+  DONATION_BANK_DETAILS,
+  DONATION_CONFIG,
+  getDonationImpactOutcome,
+} from "@/data/donate";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 export function ImpactCalculator() {
   const [amount, setAmount] = useState<number>(DONATION_CONFIG.defaultAmount);
   const [modalOpen, setModalOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useGSAP(
     () => {
@@ -40,6 +46,23 @@ export function ImpactCalculator() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [modalOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+    };
+  }, []);
+
+  const handleCopyAccount = async () => {
+    try {
+      await navigator.clipboard.writeText(DONATION_BANK_DETAILS.accountNumber);
+      setCopied(true);
+      if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const percentage =
     ((amount - DONATION_CONFIG.min) /
@@ -193,13 +216,91 @@ export function ImpactCalculator() {
               contribution can {impactOutcome}
             </p>
 
-            <div className="mt-5 rounded-[12px] border border-white/10 bg-white/[0.03] p-4 text-[14px] leading-[22px] text-white/85">
+            {/* Bank Transfer Details */}
+            <div className="mt-5 rounded-[12px] border border-brand-yellow/25 bg-brand-yellow/[0.06] p-4 text-[14px] text-white">
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-brand-yellow">
+                Bank Transfer Details
+              </p>
+
+              <div className="mt-3 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-[12px] text-white/55">Account Number</p>
+                  <p className="mt-0.5 font-display text-[26px] font-bold leading-[26px] tracking-[0.01em] text-white tabular-nums">
+                    {DONATION_BANK_DETAILS.accountNumber}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyAccount}
+                  aria-label="Copy account number"
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[12px] font-medium transition-colors ${copied
+                    ? "border-emerald-400/40 bg-emerald-500/15 text-emerald-300"
+                    : "border-white/15 bg-white/[0.08] text-white hover:bg-white/15"
+                    }`}
+                >
+                  {copied ? (
+                    <>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                      </svg>
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-white/10 pt-3">
+                <div>
+                  <p className="text-[12px] text-white/55">Bank Name</p>
+                  <p className="mt-0.5 font-medium text-white">
+                    {DONATION_BANK_DETAILS.bankName}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[12px] text-white/55">Account Name</p>
+                  <p className="mt-0.5 font-medium text-white">
+                    {DONATION_BANK_DETAILS.accountName}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3.5 rounded-[12px] border border-white/10 bg-white/[0.03] p-4 text-[14px] leading-[22px] text-white/85">
               <p className="font-medium text-white">
                 Direct Donation &amp; Corporate Partnerships
               </p>
               <p className="mt-1 text-brand-grey-light">
-                Reach out to our stewardship team for bank transfer details or
-                recurring giving setup at{" "}
+                For donation receipts, recurring giving, or corporate
+                partnerships, reach out to our stewardship team at{" "}
                 <a
                   href="mailto:help@jemicarefoundation.org"
                   className="font-medium text-brand-yellow underline"
