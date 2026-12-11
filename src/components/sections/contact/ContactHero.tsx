@@ -90,21 +90,47 @@ export function ContactHero() {
 
             <li className="flex items-start gap-4 sm:items-center">
               <span className="grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full bg-white/10 text-white">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M17.5 13.6833V16.6301C17.5 17.0676 17.1617 17.4306 16.7254 17.4614C16.3609 17.4872 16.0636 17.5 15.8333 17.5C8.4695 17.5 2.5 11.5305 2.5 4.16667C2.5 3.93642 2.51288 3.63906 2.53863 3.27458C2.56948 2.83823 2.93245 2.5 3.36988 2.5H6.31675C6.53065 2.5 6.7098 2.66202 6.73127 2.87483C6.75056 3.06589 6.76848 3.21928 6.78506 3.33502C6.95362 4.51227 7.29794 5.6328 7.79058 6.66919C7.86966 6.83554 7.81809 7.03466 7.66821 7.14172L5.86962 8.4265C6.9646 10.9843 9.01575 13.0354 11.5735 14.1304L12.8559 12.3349C12.9643 12.1832 13.1658 12.1311 13.3342 12.211C14.3705 12.7032 15.4909 13.0472 16.668 13.2153C16.783 13.2318 16.9354 13.2496 17.1252 13.2687C17.338 13.2902 17.5 13.4694 17.5 13.6833Z" fill="white" />
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path d="M12.001 2C6.478 2 2.001 6.477 2.001 12c0 1.89.525 3.66 1.438 5.168L2.546 20.2A1 1 0 0 0 3.8 21.454l3.032-.892A9.957 9.957 0 0 0 12.001 22c5.522 0 10-4.477 10-10s-4.478-10-10-10Zm5.27 14.088c-.22.618-1.287 1.18-1.787 1.255-.462.07-1.047.098-1.69-.106-.39-.124-.89-.29-1.53-.567-2.692-1.163-4.45-3.875-4.585-4.055-.134-.18-1.095-1.457-1.095-2.78 0-1.322.693-1.972.939-2.24.246-.27.537-.337.716-.337.18 0 .358.002.515.01.165.008.387-.063.605.462.224.538.76 1.858.828 1.993.067.134.112.29.022.47-.09.18-.134.29-.268.448-.135.157-.283.35-.403.47-.134.134-.274.28-.118.548.157.27.697 1.15 1.497 1.863 1.028.917 1.895 1.201 2.164 1.336.269.134.426.112.582-.068.157-.179.671-.784.85-1.053.18-.268.358-.224.604-.134.246.09 1.566.739 1.835.873.268.135.447.202.514.314.067.112.067.65-.153 1.268Z" />
                 </svg>
-
               </span>
-              <div className="flex flex-wrap gap-x-2.5 gap-y-1.5 text-[15px] leading-[22px] text-white/90 sm:text-[16px]">
-                {CONTACT_INFO.phones.map((phone, index) => (
-                  <a
-                    key={`${phone}-${index}`}
-                    href={`tel:${phone.replace(/\s+/g, "")}`}
-                    className="whitespace-nowrap transition-colors hover:text-brand-yellow"
-                  >
-                    {phone}
-                  </a>
-                ))}
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px] leading-[22px] text-white/90 sm:text-[16px]">
+                {CONTACT_INFO.phones
+                  .filter((phone) => /\d/.test(phone))
+                  .map((phone, index, list) => {
+                    const whatsappDigits = phone.replace(/\D/g, "");
+
+                    return (
+                      <span
+                        key={`${phone}-${index}`}
+                        className="inline-flex items-center gap-2.5"
+                      >
+                        <a
+                          href={`https://wa.me/${whatsappDigits}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Chat with ${phone} on WhatsApp`}
+                          className="whitespace-nowrap transition-colors hover:text-brand-yellow"
+                        >
+                          {phone}
+                        </a>
+                        {index < list.length - 1 && (
+                          <span aria-hidden="true" className="text-white/35">
+                            |
+                          </span>
+                        )}
+                      </span>
+                    );
+                  })}
+                <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 text-[12px] font-medium leading-[16px] text-brand-grey-light">
+                  WhatsApp only
+                </span>
               </div>
             </li>
 
@@ -115,9 +141,14 @@ export function ContactHero() {
                 </svg>
 
               </span>
-              <span className="text-[15px] leading-[22px] text-white/90 sm:text-[16px]">
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT_INFO.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[15px] leading-[22px] text-white/90 transition-colors hover:text-brand-yellow sm:text-[16px]"
+              >
                 {CONTACT_INFO.address}
-              </span>
+              </a>
             </li>
           </ul>
 
