@@ -21,7 +21,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       "Relief without direction has a short shelf life. The EmpowerHer Growth Mentorship Programme supports women entrepreneurs who receive business grants with mentorship, guidance, and accountability to help them grow their enterprises.",
       "The grant is the seed. EGMP is the soil, the water, and the sunlight. One without the other produces little. Together, they build something sustainable.",
     ],
-    image: "/assets/project-community2.jpg",
+    image: "/assets/project-community2.png",
     imageAlt:
       "Women entrepreneurs collaborating through the EmpowerHer Growth Mentorship Programme",
     supportHref: "/donate",
@@ -34,7 +34,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
       "JemiCare Foundation is developing programmes to expand access to education and technology. These initiatives will equip individuals with the skills to participate in a rapidly evolving economy.",
       "Details will be shared as programmes are finalised.",
     ],
-    image: "/assets/project-community3.jpg",
+    image: "/assets/project-community3.png",
     imageAlt:
       "Community members preparing for future education and technology initiatives",
     supportHref: "/donate",
