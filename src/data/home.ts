@@ -31,11 +31,11 @@ export const LEADERSHIP_QUOTES: LeadershipQuote[] = [
       "True change happens when people are given not just support, but the knowledge and opportunities needed to transform their own lives.",
   },
   {
-    name: "Tunde Adeyemi",
-    role: "Head of Community Partnerships, JemiCare Foundation",
+    name: "Marvellous Ogunleye",
+    role: "Project Director",
     avatar: "/assets/avatar-3.png",
     quote:
-      "When volunteers, local leaders, and partners unite around a clear mission, transparent stewardship turns generosity into measurable impact.",
+      "We may not eradicate poverty entirely, but lifting even one person out of hardship can create ripples of change that touch families, communities, and generations beyond our knowing.",
   },
 ];
 
