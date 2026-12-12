@@ -54,8 +54,8 @@ export function AboutHero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[620px] select-none overflow-hidden"
       >
-        <div className="absolute -left-[260px] top-[60px] h-[560px] w-[560px] rounded-full border-[64px] border-white/[0.03] blur-[2px] sm:-left-[200px] sm:h-[680px] sm:w-[680px]" />
-        <div className="absolute -right-[260px] top-[60px] h-[560px] w-[560px] rounded-full border-[64px] border-white/[0.03] blur-[2px] sm:-right-[200px] sm:h-[680px] sm:w-[680px]" />
+        {/* <div className="absolute -left-[260px] top-[60px] h-[560px] w-[560px] rounded-full border-[64px] border-white/[0.03] blur-[2px] sm:-left-[200px] sm:h-[680px] sm:w-[680px]" />
+        <div className="absolute -right-[260px] top-[60px] h-[560px] w-[560px] rounded-full border-[64px] border-white/[0.03] blur-[2px] sm:-right-[200px] sm:h-[680px] sm:w-[680px]" /> */}
       </div>
 
       <Navbar />
@@ -83,7 +83,7 @@ export function AboutHero() {
           meaningfully in society.
         </p>
 
-        <div className="about-photo mt-12 w-full overflow-hidden rounded-[20px] bg-white/5 sm:mt-16 sm:rounded-[28px] min-[1100px]:mt-[68px] min-[1100px]:rounded-[32px]">
+        <div className="about-photo mt-12 w-full overflow-hidden rounded-[20px] sm:mt-16 sm:rounded-[28px] min-[1100px]:mt-[68px] min-[1100px]:rounded-[32px]">
           <img
             src="/assets/about-hero.png"
             alt="JemiCare Foundation community and team members collaborating together"
