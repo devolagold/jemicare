@@ -17,11 +17,11 @@ export const INVOLVE_WAYS: string[] = [
 
 export const LEADERSHIP_QUOTES: LeadershipQuote[] = [
   {
-    name: "Amina Bello",
-    role: "Director of Programmes, JemiCare Foundation",
+    name: "Alex Okoh",
+    role: "Volunteer",
     avatar: "/assets/avatar-2.png",
     quote:
-      "Every programme we design begins by listening to the communities we serve, ensuring support translates into lasting independence and dignity.",
+      "Building a better society requires more than good intentions; it requires consistent action, collective responsibility, and a commitment to creating opportunities that make a lasting difference.",
   },
   {
     name: "Oluwasesan Yackon",

@@ -79,7 +79,7 @@ export function Transparency() {
           <Eyebrow>Transparency &amp; Accountability</Eyebrow>
         </div>
         <h2 className="trust-head mt-5 font-display text-[30px] font-bold leading-[36px] tracking-[-0.02em] text-black sm:mt-7 sm:text-[38px] sm:leading-[44px] min-[1100px]:mt-[34px] min-[1100px]:text-[44px] min-[1100px]:leading-[48px]">
-          Trust is not asked for. It is earned.
+          Trust is not asked for, It is earned.
         </h2>
 
         <div className="trust-grid mt-9 grid w-full grid-cols-1 gap-8 text-left sm:mt-11 md:grid-cols-3 md:gap-8 min-[1100px]:mt-[44px] min-[1100px]:gap-[50px]">
