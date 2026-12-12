@@ -46,8 +46,8 @@ export const FOOTER_LINKS: NavLink[] = [
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: "LinkedIn", href: "#", icon: "/assets/so-linkedin.svg" },
-  { label: "Twitter", href: "#", icon: "/assets/so-twitter.svg" },
-  { label: "Facebook", href: "#", icon: "/assets/so-facebook.svg" },
-  { label: "YouTube", href: "#", icon: "/assets/so-youtube.svg" },
+  { label: "Instagram", href: "https://www.instagram.com/jemicare_foundation?bqrl=YXhpYmhmZ3ZycnM3", icon: "/assets/so-ig.svg" },
+  { label: "Twitter", href: "https://x.com/JemicareFdn", icon: "/assets/so-twitter.svg" },
+  // { label: "Facebook", href: "", icon: "/assets/so-facebook.svg" },
+  // { label: "YouTube", href: "#", icon: "/assets/so-youtube.svg" },
 ];
